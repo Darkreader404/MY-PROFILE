@@ -1,0 +1,171 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+export const DEFAULT_PROFILE_PATH = path.resolve(__dirname, '../data/profile.json');
+
+/**
+ * Creates a file-backed profile data store that automatically reloads when
+ * profile.json changes on disk.
+ *
+ * @param {string} [filePath] - Path to the profile JSON file.
+ */
+export function createProfileStore(filePath = DEFAULT_PROFILE_PATH) {
+  let cachedMtimeMs = -1;
+  let cachedData = null;
+
+  async function loadProfile() {
+    const stat = await fs.stat(filePath);
+    if (cachedData && stat.mtimeMs === cachedMtimeMs) {
+      return cachedData;
+    }
+
+    const raw = await fs.readFile(filePath, 'utf8');
+    const parsed = JSON.parse(raw);
+
+    if (!parsed || typeof parsed !== 'object' || !parsed.identity) {
+      throw new Error('Invalid profile.json structure: missing "identity" object.');
+    }
+
+    cachedData = {
+      identity: parsed.identity,
+      highlights: Array.isArray(parsed.highlights) ? parsed.highlights : [],
+      skills: Array.isArray(parsed.skills) ? parsed.skills : [],
+      projects: Array.isArray(parsed.projects) ? parsed.projects : [],
+      experience: Array.isArray(parsed.experience) ? parsed.experience : [],
+      updatedAt: stat.mtime.toISOString(),
+    };
+    cachedMtimeMs = stat.mtimeMs;
+    return cachedData;
+  }
+
+  async function getBundle() {
+    return loadProfile();
+  }
+
+  async function getProfileSummary() {
+    const data = await loadProfile();
+    return {
+      identity: data.identity,
+      highlights: data.highlights,
+      counts: {
+        projects: data.projects.length,
+        featuredProjects: data.projects.filter((project) => project.featured).length,
+        skills: data.skills.length,
+        experience: data.experience.length,
+      },
+      updatedAt: data.updatedAt,
+    };
+  }
+
+  async function getProjects({ tag, featured, q } = {}) {
+    const data = await loadProfile();
+    const normalizedTag = tag ? String(tag).trim().toLowerCase() : '';
+    const normalizedQuery = q ? String(q).trim().toLowerCase() : '';
+    const filterFeatured =
+      featured === 'true' || featured === true
+        ? true
+        : featured === 'false' || featured === false
+          ? false
+          : null;
+
+    const allTags = Array.from(
+      new Set(
+        data.projects.flatMap((project) =>
+          Array.isArray(project.stack) ? project.stack : []
+        )
+      )
+    );
+
+    const items = data.projects.filter((project) => {
+      if (filterFeatured !== null && Boolean(project.featured) !== filterFeatured) {
+        return false;
+      }
+
+      if (normalizedTag && normalizedTag !== 'all') {
+        const stackMatch = (project.stack || []).some(
+          (item) => item.toLowerCase() === normalizedTag
+        );
+        const categoryMatch =
+          String(project.category || '').toLowerCase() === normalizedTag;
+        if (!stackMatch && !categoryMatch) {
+          return false;
+        }
+      }
+
+      if (normalizedQuery) {
+        const haystack = [
+          project.title,
+          project.tagline,
+          project.summary,
+          project.category,
+          ...(project.stack || []),
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        if (!haystack.includes(normalizedQuery)) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+
+    return {
+      items,
+      total: data.projects.length,
+      filtered: items.length,
+      availableTags: allTags,
+    };
+  }
+
+  async function getProjectBySlug(slug) {
+    const data = await loadProfile();
+    const target = String(slug || '').trim().toLowerCase();
+    return (
+      data.projects.find((project) => String(project.slug).toLowerCase() === target) ||
+      null
+    );
+  }
+
+  async function getSkills({ category } = {}) {
+    const data = await loadProfile();
+    const normalizedCategory = category ? String(category).trim().toLowerCase() : '';
+    const categories = Array.from(
+      new Set(data.skills.map((skill) => skill.category).filter(Boolean))
+    );
+
+    const items =
+      normalizedCategory && normalizedCategory !== 'all'
+        ? data.skills.filter(
+            (skill) => String(skill.category || '').toLowerCase() === normalizedCategory
+          )
+        : data.skills;
+
+    return {
+      items,
+      categories,
+      total: data.skills.length,
+    };
+  }
+
+  async function getExperience() {
+    const data = await loadProfile();
+    return {
+      items: data.experience,
+      total: data.experience.length,
+    };
+  }
+
+  return {
+    getBundle,
+    getProfileSummary,
+    getProjects,
+    getProjectBySlug,
+    getSkills,
+    getExperience,
+  };
+}

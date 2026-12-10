@@ -1,0 +1,244 @@
+{
+  "identity": {
+    "name": "Geo",
+    "handle": "geo",
+    "promptHost": "portfolio",
+    "role": "Full-Stack JavaScript Developer",
+    "headline": "Building fast Node.js backends, accessible React interfaces, and developer-first web tools.",
+    "location": "Remote / Worldwide",
+    "timezone": "UTC+05:30",
+    "availability": {
+      "status": "open",
+      "label": "Open to collaborating & building"
+    },
+    "summary": [
+      "I design and ship full-stack JavaScript applications—connecting clean, low-latency Node.js APIs with responsive, keyboard-friendly React interfaces.",
+      "My workflow leans on modern web platform standards, clear module boundaries, and observable backend services that stay easy to reason about in production."
+    ],
+    "configSnippet": {
+      "shell": "geo-sh v1.0",
+      "runtime": "Node.js + Express + React",
+      "primaryStack": ["JavaScript (ESM)", "React 19", "Node.js", "REST APIs"],
+      "principles": ["Semantic HTML", "Predictable State", "Zero-bloat DX"]
+    },
+    "links": {
+      "email": "hello@geo.dev",
+      "github": "https://github.com/geo-dev",
+      "linkedin": "https://linkedin.com/in/geo-dev",
+      "website": "https://geo.dev"
+    }
+  },
+  "highlights": [
+    {
+      "id": "fullstack",
+      "label": "Architecture",
+      "value": "React + Node.js",
+      "detail": "Unified JavaScript ESM across UI, API routes, and build tooling."
+    },
+    {
+      "id": "api",
+      "label": "Backend Focus",
+      "value": "Resilient REST APIs",
+      "detail": "Structured validation, health telemetry, and clean data contracts."
+    },
+    {
+      "id": "frontend",
+      "label": "Interface Craft",
+      "value": "Terminal & Editorial UI",
+      "detail": "Keyboard-navigable controls, light/dark schemes, and fluid grid layouts."
+    },
+    {
+      "id": "quality",
+      "label": "Engineering",
+      "value": "Tested & Observable",
+      "detail": "Automated Node test runner coverage and explicit error recovery states."
+    }
+  ],
+  "skills": [
+    {
+      "name": "JavaScript (ES2024+)",
+      "category": "core",
+      "level": "Primary",
+      "summary": "Async workflows, native ESM modules, Streams, and Fetch APIs."
+    },
+    {
+      "name": "React",
+      "category": "frontend",
+      "level": "Primary",
+      "summary": "Component architecture, custom hooks, accessible state, and Vite builds."
+    },
+    {
+      "name": "HTML5 & Modern CSS",
+      "category": "frontend",
+      "level": "Primary",
+      "summary": "Grid, subgrid, container queries, native <dialog>, and light-dark() theming."
+    },
+    {
+      "name": "Node.js",
+      "category": "backend",
+      "level": "Primary",
+      "summary": "HTTP services, worker threads, file pipelines, and built-in node:test suites."
+    },
+    {
+      "name": "Express",
+      "category": "backend",
+      "level": "Primary",
+      "summary": "Modular routers, middleware pipelines, validation, and static SPA delivery."
+    },
+    {
+      "name": "REST & JSON Schemas",
+      "category": "backend",
+      "level": "Proficient",
+      "summary": "Predictable filtering, query contracts, pagination, and clean HTTP semantics."
+    },
+    {
+      "name": "PostgreSQL & SQLite",
+      "category": "data",
+      "level": "Proficient",
+      "summary": "Relational modeling, indexing, migrations, and lightweight local persistence."
+    },
+    {
+      "name": "Vite & ESLint",
+      "category": "tooling",
+      "level": "Proficient",
+      "summary": "Fast HMR dev proxies, bundle optimization, and static code quality checks."
+    },
+    {
+      "name": "Git & CLI Tooling",
+      "category": "tooling",
+      "level": "Primary",
+      "summary": "Clean commit workflows, shell scripting, and developer ergonomics."
+    }
+  ],
+  "projects": [
+    {
+      "slug": "pulse-gateway",
+      "title": "Pulse API Gateway",
+      "tagline": "Observability-first Express reverse proxy with real-time latency telemetry",
+      "status": "Production-ready",
+      "year": "2026",
+      "featured": true,
+      "category": "Backend & Infra",
+      "stack": ["Node.js", "Express", "Server-Sent Events", "JavaScript"],
+      "summary": "A lightweight Node.js API gateway that enforces per-route rate limits, validates request payloads, and streams live latency percentiles to a React dashboard over SSE.",
+      "architecture": [
+        "Implemented a sliding-window token bucket limiter in pure JavaScript without external Redis overhead for single-node deployments.",
+        "Added structured JSON request correlation IDs and graceful SIGTERM drain handling.",
+        "Built a zero-polling Server-Sent Events feed consumed directly by a React telemetry inspector."
+      ],
+      "metrics": [
+        { "label": "Median Overhead", "value": "< 1.4 ms" },
+        { "label": "Runtime Deps", "value": "3 packages" }
+      ],
+      "repoUrl": "https://github.com/geo-dev/pulse-gateway",
+      "liveUrl": "https://pulse.geo.dev"
+    },
+    {
+      "slug": "shellfolio-ui",
+      "title": "Shellfolio Design System",
+      "tagline": "Accessible terminal-inspired React primitives using native top-layer APIs",
+      "status": "Open Source",
+      "year": "2026",
+      "featured": true,
+      "category": "Frontend & UI",
+      "stack": ["React", "Modern CSS", "Native Dialog", "Vite"],
+      "summary": "A collection of keyboard-first React interface components—command palettes, split terminal shells, and subgrid project cards—built around semantic HTML and system-aware color tokens.",
+      "architecture": [
+        "Replaced custom modal focus-trapping code with native <dialog> elements and closedby=\"any\" light-dismiss fallbacks.",
+        "Used CSS subgrid and container queries so project cards align evenly across arbitrary copy lengths.",
+        "Honored prefers-reduced-motion and light/dark system preferences via CSS light-dark() tokens."
+      ],
+      "metrics": [
+        { "label": "Keyboard Coverage", "value": "100% WCAG AA" },
+        { "label": "Gzipped CSS", "value": "~4 KB" }
+      ],
+      "repoUrl": "https://github.com/geo-dev/shellfolio-ui",
+      "liveUrl": "https://ui.geo.dev"
+    },
+    {
+      "slug": "streamline-queue",
+      "title": "Streamline Job Runner",
+      "tagline": "Resilient background task queue in Node.js ESM with backoff and checkpoints",
+      "status": "Active",
+      "year": "2025",
+      "featured": true,
+      "category": "Backend & Systems",
+      "stack": ["Node.js", "Worker Threads", "SQLite", "JavaScript"],
+      "summary": "An embedded background worker engine for Node.js services that processes async jobs off the main event loop with jittered exponential backoff and atomic state checkpoints.",
+      "architecture": [
+        "Isolated CPU-heavy tasks in Node worker threads while keeping queue dispatch non-blocking.",
+        "Added idempotency keys and dead-letter inspection endpoints for safe job replays.",
+        "Verified retry and concurrency edge cases using Node's built-in node:test runner."
+      ],
+      "metrics": [
+        { "label": "Retry Strategy", "value": "Exp + Jitter" },
+        { "label": "Test Suite", "value": "node:test" }
+      ],
+      "repoUrl": "https://github.com/geo-dev/streamline-queue",
+      "liveUrl": "https://streamline.geo.dev"
+    },
+    {
+      "slug": "querycraft-studio",
+      "title": "QueryCraft API Studio",
+      "tagline": "Interactive React + Node.js JSON payload explorer and schema inspector",
+      "status": "Shipped",
+      "year": "2025",
+      "featured": false,
+      "category": "Full-Stack DX",
+      "stack": ["React", "Node.js", "Express", "REST"],
+      "summary": "A full-stack developer workspace for testing JSON APIs, comparing response diffs, and generating ready-to-paste curl and fetch() snippets.",
+      "architecture": [
+        "Paired a React client proxy with a Node.js request runner that measures DNS, TTFB, and payload size cleanly.",
+        "Built live tag filtering and keyboard shortcuts (Cmd/Ctrl+K) for instant endpoint switching.",
+        "Sanitized headers and response previews cleanly to prevent script injection in rendered output."
+      ],
+      "metrics": [
+        { "label": "Export Formats", "value": "curl / fetch" },
+        { "label": "Build Tool", "value": "Vite ESM" }
+      ],
+      "repoUrl": "https://github.com/geo-dev/querycraft-studio",
+      "liveUrl": "https://querycraft.geo.dev"
+    }
+  ],
+  "experience": [
+    {
+      "commit": "a94f2c1",
+      "ref": "HEAD -> main",
+      "role": "Full-Stack JavaScript Developer",
+      "organization": "Independent & Open Source Builds",
+      "period": "2025 — Present",
+      "summary": "Architecting custom web apps, Node.js microservices, and accessible React design systems with an emphasis on speed, simplicity, and clean developer ergonomics.",
+      "highlights": [
+        "Delivered end-to-end React + Node.js platforms with REST APIs, caching, and automated tests.",
+        "Standardized responsive layouts using CSS Grid, subgrid, and native browser primitives."
+      ],
+      "stack": ["React", "Node.js", "Express", "Modern CSS"]
+    },
+    {
+      "commit": "6d18e04",
+      "ref": "v2.4.0",
+      "role": "Backend & API Engineer",
+      "organization": "JavaScript Platform Projects",
+      "period": "2023 — 2025",
+      "summary": "Focused on Node.js runtime performance, structured error handling, data pipelines, and reliable service-to-service HTTP contracts.",
+      "highlights": [
+        "Reduced API p95 response latency by tuning async I/O concurrency and response compression.",
+        "Introduced lightweight integration test suites using Node's native test runner."
+      ],
+      "stack": ["Node.js", "REST", "PostgreSQL", "SQLite"]
+    },
+    {
+      "commit": "1c0b7a9",
+      "ref": "v1.0.0",
+      "role": "Frontend & Web Builder",
+      "organization": "Interactive Web Foundations",
+      "period": "2021 — 2023",
+      "summary": "Built responsive component libraries, interactive dashboards, and accessible single-page interfaces grounded in semantic HTML and vanilla JavaScript.",
+      "highlights": [
+        "Shipped mobile-first layouts and keyboard-accessible modal, tab, and filter flows.",
+        "Migrated legacy bundler setups to fast Vite ESM workflows."
+      ],
+      "stack": ["JavaScript", "React", "HTML5", "CSS3"]
+    }
+  ]
+}

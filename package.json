@@ -1,0 +1,21 @@
+{
+  "name": "geo-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Custom interactive terminal-inspired full-stack JavaScript developer profile built with React, Vite, Node.js, and Express.",
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,green \"npm --workspace=server run dev\" \"npm --workspace=client run dev\"",
+    "build": "npm --workspace=client run build",
+    "start": "NODE_ENV=production npm --workspace=server run start",
+    "test": "npm --workspace=server test && npm --workspace=client test",
+    "lint": "npm --workspace=client run lint"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
