@@ -178,6 +178,10 @@ body {
   background: #ef4444;
 }
 
+.api-dot--connecting {
+  background: var(--text-muted);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .api-dot--live {
     animation: pulse-ring 2.6s ease-in-out infinite;
@@ -1029,6 +1033,11 @@ dialog.project-dialog::backdrop {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   background: var(--bg-surface);
+}
+
+.contact-item__url {
+  overflow-wrap: anywhere;
+  font-size: 0.86rem;
 }
 
 .empty-state {

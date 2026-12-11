@@ -1,0 +1,139 @@
+.profile-card {
+  --profile-card-bg: #1b233d;
+
+  min-inline-size: 0;
+  align-self: start;
+  padding: 5px;
+  border-radius: 20px;
+  background: var(--profile-card-bg);
+  color: #edf5fb;
+  box-shadow: 0 7px 20px rgb(27 35 61 / 20%);
+}
+
+.profile-card__hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-block-size: 150px;
+  border-radius: 15px;
+  background: linear-gradient(45deg, #049fbb, #50f6ff);
+  color: var(--profile-card-bg);
+}
+
+.profile-card__hero::before {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 6.25rem;
+  block-size: 3rem;
+  background: var(--profile-card-bg);
+  clip-path: polygon(0 0, 100% 0, 60% 100%, 0 100%);
+  content: '';
+  pointer-events: none;
+}
+
+.profile-card__toolbar {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3rem;
+  min-block-size: 3rem;
+  padding: 0.125rem 0.625rem 0.125rem 0.375rem;
+}
+
+.profile-card__mark,
+.profile-card__social-link {
+  display: grid;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  place-items: center;
+}
+
+.profile-card__mark {
+  flex: none;
+  color: #edf5fb;
+}
+
+.profile-card__social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-card__social-link {
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 26%);
+  color: inherit;
+}
+
+.profile-card__social-link:disabled {
+  border-color: rgb(27 35 61 / 30%);
+  border-style: dashed;
+  background: transparent;
+  color: #324660;
+}
+
+.profile-card__social-link:any-link:hover,
+.profile-card__social-link:any-link:focus-visible {
+  background: var(--profile-card-bg);
+  color: #fff;
+}
+
+.profile-card__social-link:focus-visible {
+  outline: 2px solid var(--profile-card-bg);
+  outline-offset: 2px;
+}
+
+.profile-card__identity {
+  padding: 0.6rem 1rem 1rem;
+  overflow-wrap: anywhere;
+}
+
+.profile-card__identity h3 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  line-height: 1.1;
+}
+
+.profile-card__identity p {
+  margin: 0.3rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.profile-card__body {
+  padding: 1rem;
+  overflow-wrap: anywhere;
+  color: #cdddef;
+}
+
+.profile-card__body p {
+  margin: 0;
+}
+
+.profile-card__body p + p {
+  margin-block-start: 0.65rem;
+}
+
+.profile-card__about-label {
+  color: #96e7f1;
+  font-size: 0.85rem;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .profile-card {
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .profile-card:hover {
+    transform: scale(1.015);
+  }
+}

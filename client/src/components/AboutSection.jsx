@@ -1,3 +1,5 @@
+import { AboutProfileCard } from './AboutProfileCard.jsx';
+
 export function AboutSection({ identity, highlights }) {
   const configText = JSON.stringify(
     {
@@ -34,22 +36,7 @@ export function AboutSection({ identity, highlights }) {
         )}
 
         <div className="about-grid">
-          <div className="surface-card">
-            <h3 className="mono" style={{ marginTop: 0 }}>
-              cat ~/about.md
-            </h3>
-            {(identity.summary || []).map((paragraph, index) => (
-              <p
-                key={index}
-                style={{
-                  color: 'var(--text-secondary)',
-                  marginBottom: index === identity.summary.length - 1 ? 0 : '0.9rem',
-                }}
-              >
-                {paragraph}
-              </p>
-            ))}
-          </div>
+          <AboutProfileCard identity={identity} />
 
           <div className="code-panel">
             <div className="code-panel__bar">

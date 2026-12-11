@@ -1,0 +1,114 @@
+.whatsapp-link {
+  --button-radius: 14px;
+  --button-highlight: #b52d49;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-inline-size: min(100%, 12.5rem);
+  min-block-size: 3.5rem;
+  padding: 0.75rem 1.2rem;
+  border: 1px solid #90939a;
+  border-radius: var(--button-radius);
+  background: linear-gradient(#f7f8f7, #c9cbcc);
+  box-shadow: inset 0 1px 1px white, 0 5px 12px rgb(0 0 0 / 20%);
+  color: #1b233d;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.whatsapp-link::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 5px;
+  border-radius: calc(var(--button-radius) - 2px);
+  background: linear-gradient(#e7e7e7, #f7f8f7);
+  pointer-events: none;
+}
+
+.whatsapp-link__outline {
+  position: absolute;
+  z-index: -2;
+  inset: -2px;
+  overflow: hidden;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.whatsapp-link__outline::before {
+  content: '';
+  position: absolute;
+  inset: -140%;
+  background: conic-gradient(from 180deg, transparent 58%, white 78%, transparent 100%);
+}
+
+.whatsapp-link__plane {
+  flex: none;
+  filter: drop-shadow(0 1px 0.6px rgb(0 0 0 / 30%));
+}
+
+.whatsapp-link__label {
+  display: flex;
+}
+
+.whatsapp-link:active {
+  box-shadow: inset 0 1px 1px white, 0 2px 5px rgb(0 0 0 / 20%);
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .whatsapp-link {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .whatsapp-link__plane {
+    transition: transform 0.3s ease;
+  }
+
+  .whatsapp-link:hover {
+    transform: scale(1.02);
+    box-shadow: inset 0 1px 1px white, 0 10px 24px rgb(0 0 0 / 26%);
+  }
+
+  .whatsapp-link:hover .whatsapp-link__outline {
+    opacity: 1;
+  }
+
+  .whatsapp-link:hover .whatsapp-link__outline::before {
+    animation: whatsapp-outline-spin 2s linear infinite;
+  }
+
+  .whatsapp-link:hover .whatsapp-link__plane {
+    transform: rotate(45deg) scale(1.12);
+  }
+
+  .whatsapp-link:hover .whatsapp-link__label > span {
+    animation: whatsapp-letter-wave 0.5s ease calc(var(--letter-index) * 0.02s);
+  }
+
+  .whatsapp-link:active {
+    transform: none;
+  }
+}
+
+@keyframes whatsapp-outline-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes whatsapp-letter-wave {
+  30% {
+    transform: translateY(4px);
+  }
+
+  55% {
+    color: var(--button-highlight);
+    transform: translateY(-3px);
+  }
+}

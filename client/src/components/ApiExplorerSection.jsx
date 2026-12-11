@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Check, Copy, ExternalLink, Play } from 'lucide-react';
+import { getProfileLinks } from '../utils/profileLinks.js';
 
 const ENDPOINTS = [
   '/api/health',
@@ -79,6 +80,7 @@ export function ApiExplorerSection({ identity }) {
   };
 
   const email = identity?.links?.email || 'hello@geo.dev';
+  const linkedProfiles = getProfileLinks(identity).filter(({ href }) => href);
 
   const copyEmail = async () => {
     if (!navigator.clipboard) return;
@@ -181,49 +183,28 @@ export function ApiExplorerSection({ identity }) {
                 </button>
               </li>
 
-              {identity?.links?.github && (
-                <li className="contact-item">
+              {linkedProfiles.map(({ id, label, href }) => (
+                <li key={id} className="contact-item">
                   <div>
                     <span className="field-label" style={{ marginBottom: 0 }}>
-                      GitHub
+                      {label}
                     </span>
-                    <span className="mono" style={{ fontSize: '0.86rem' }}>
-                      {identity.links.github.replace('https://', '')}
+                    <span className="contact-item__url mono">
+                      {href.replace(/^https?:\/\//, '')}
                     </span>
                   </div>
                   <a
                     className="btn btn--sm"
-                    href={identity.links.github}
+                    href={href}
                     target="_blank"
                     rel="noreferrer"
+                    aria-label={`Open ${label}`}
                   >
                     <ExternalLink size={14} aria-hidden="true" />
                     <span>Open</span>
                   </a>
                 </li>
-              )}
-
-              {identity?.links?.linkedin && (
-                <li className="contact-item">
-                  <div>
-                    <span className="field-label" style={{ marginBottom: 0 }}>
-                      LinkedIn
-                    </span>
-                    <span className="mono" style={{ fontSize: '0.86rem' }}>
-                      {identity.links.linkedin.replace('https://', '')}
-                    </span>
-                  </div>
-                  <a
-                    className="btn btn--sm"
-                    href={identity.links.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <ExternalLink size={14} aria-hidden="true" />
-                    <span>Open</span>
-                  </a>
-                </li>
-              )}
+              ))}
             </ul>
           </aside>
         </div>

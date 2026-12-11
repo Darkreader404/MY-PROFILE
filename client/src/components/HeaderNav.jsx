@@ -17,6 +17,7 @@ const THEME_OPTIONS = [
 export function HeaderNav({
   identity,
   health,
+  loading,
   preference,
   systemScheme,
   onSelectTheme,
@@ -24,6 +25,8 @@ export function HeaderNav({
 }) {
   const handle = identity?.handle || 'geo';
   const host = identity?.promptHost || 'portfolio';
+  const apiStatus = health?.ok ? 'live' : loading ? 'connecting' : 'offline';
+  const apiLabel = health?.ok ? `Node ${health.nodeVersion}` : loading ? 'Connecting…' : 'API offline';
 
   return (
     <header className="site-header">
@@ -54,12 +57,10 @@ export function HeaderNav({
         <div className="header-actions">
           <div className="api-pill" title="Node.js Express backend status">
             <span
-              className={`api-dot ${health?.ok ? 'api-dot--live' : 'api-dot--offline'}`}
+              className={`api-dot api-dot--${apiStatus}`}
               aria-hidden="true"
             />
-            <span>
-              {health?.ok ? `Node ${health.nodeVersion}` : 'API offline'}
-            </span>
+            <span>{apiLabel}</span>
           </div>
 
           <button

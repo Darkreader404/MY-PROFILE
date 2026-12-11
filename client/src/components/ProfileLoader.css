@@ -1,0 +1,92 @@
+.profile-loading {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  min-block-size: max(16rem, 58vh);
+  text-align: center;
+}
+
+.profile-loading__label {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.profile-loading__honeycomb {
+  position: relative;
+  inline-size: 80px;
+  block-size: 68px;
+  color: var(--text-primary);
+}
+
+.profile-loading__honeycomb > span {
+  position: absolute;
+  inset-block-start: 22px;
+  inset-inline-start: 28px;
+  inline-size: 24px;
+  block-size: 24px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.profile-loading__honeycomb > :nth-child(1) {
+  inset-inline-start: 0;
+}
+
+.profile-loading__honeycomb > :nth-child(2) {
+  --cell-delay: 0.1s;
+  inset-block-start: 44px;
+  inset-inline-start: 14px;
+}
+
+.profile-loading__honeycomb > :nth-child(3) {
+  --cell-delay: 0.2s;
+  inset-block-start: 44px;
+  inset-inline-start: 42px;
+}
+
+.profile-loading__honeycomb > :nth-child(4) {
+  --cell-delay: 0.3s;
+  inset-inline-start: 56px;
+}
+
+.profile-loading__honeycomb > :nth-child(5) {
+  --cell-delay: 0.4s;
+  inset-block-start: 0;
+  inset-inline-start: 42px;
+}
+
+.profile-loading__honeycomb > :nth-child(6) {
+  --cell-delay: 0.5s;
+  inset-block-start: 0;
+  inset-inline-start: 14px;
+}
+
+.profile-loading__honeycomb > :nth-child(7) {
+  --cell-delay: 0.6s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile-loading__honeycomb > span {
+    animation: profile-honeycomb-pulse 2.1s ease var(--cell-delay, 0s) 2 backwards;
+  }
+}
+
+@media (forced-colors: active) {
+  .profile-loading__honeycomb {
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+@keyframes profile-honeycomb-pulse {
+  0%, 20%, 80%, 100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  30%, 70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

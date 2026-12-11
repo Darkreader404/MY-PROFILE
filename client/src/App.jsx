@@ -5,9 +5,11 @@ import { ApiExplorerSection } from './components/ApiExplorerSection.jsx';
 import { ExperienceSection } from './components/ExperienceSection.jsx';
 import { HeaderNav } from './components/HeaderNav.jsx';
 import { InteractiveTerminal } from './components/InteractiveTerminal.jsx';
+import { ProfileLoader } from './components/ProfileLoader.jsx';
 import { ProjectModal } from './components/ProjectModal.jsx';
 import { ProjectsSection } from './components/ProjectsSection.jsx';
 import { SkillsMatrix } from './components/SkillsMatrix.jsx';
+import { WhatsAppLink } from './components/WhatsAppLink.jsx';
 import { useColorScheme } from './hooks/useColorScheme.js';
 import { usePortfolioData } from './hooks/usePortfolioData.js';
 
@@ -56,6 +58,7 @@ export default function App() {
       <HeaderNav
         identity={identity}
         health={health}
+        loading={loading}
         preference={preference}
         systemScheme={systemScheme}
         onSelectTheme={setColorScheme}
@@ -64,14 +67,7 @@ export default function App() {
 
       <main>
         {loading && !bundle ? (
-          <section className="section container" aria-label="Loading developer profile">
-            <div className="surface-card">
-              <p className="mono" style={{ marginTop: 0 }}>
-                Connecting to Node.js profile API...
-              </p>
-              <progress aria-label="Loading profile bundle" />
-            </div>
-          </section>
+          <ProfileLoader />
         ) : error && !bundle ? (
           <section className="section container" aria-label="Profile API connection error">
             <div className="empty-state" role="alert">
@@ -113,6 +109,7 @@ export default function App() {
                       <Braces size={15} aria-hidden="true" />
                       <span>Inspect Node API</span>
                     </a>
+                    {identity.links?.whatsapp && <WhatsAppLink href={identity.links.whatsapp} />}
                   </div>
 
                   <div className="hero-meta-row">

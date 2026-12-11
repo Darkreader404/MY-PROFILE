@@ -23,9 +23,13 @@
     },
     "links": {
       "email": "hello@geo.dev",
-      "github": "https://github.com/geo-dev",
-      "linkedin": "https://linkedin.com/in/geo-dev",
-      "website": "https://geo.dev"
+      "github": null,
+      "linkedin": null,
+      "instagram": null,
+      "x": null,
+      "discord": null,
+      "website": null,
+      "whatsapp": "https://wa.me/919123501529"
     }
   },
   "highlights": [
