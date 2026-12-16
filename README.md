@@ -10,9 +10,11 @@ A custom, interactive terminal-inspired developer profile built end-to-end in mo
 
 ## Quick Start
 
+Use **Node.js 24** (or Node.js 22.13+ within the 22.x release line) and npm. Run these commands from the repository root, not from `client/` or `server/`.
+
 ```bash
-# Install all workspace dependencies
-npm install
+# Install exact workspace dependencies from package-lock.json
+npm ci
 
 # Start both the Node.js API (:3001) and React Vite dev server (:5173)
 npm run dev
