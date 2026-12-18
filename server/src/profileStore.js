@@ -33,7 +33,14 @@ export function createProfileStore(filePath = DEFAULT_PROFILE_PATH) {
       identity: parsed.identity,
       highlights: Array.isArray(parsed.highlights) ? parsed.highlights : [],
       skills: Array.isArray(parsed.skills) ? parsed.skills : [],
-      projects: Array.isArray(parsed.projects) ? parsed.projects : [],
+      projects: Array.isArray(parsed.projects)
+        ? parsed.projects.map((project) => ({
+            ...project,
+            stack: Array.isArray(project.stack)
+              ? project.stack.filter((item) => typeof item === 'string').map((item) => item.trim()).filter(Boolean)
+              : [],
+          }))
+        : [],
       experience: Array.isArray(parsed.experience) ? parsed.experience : [],
       updatedAt: stat.mtime.toISOString(),
     };
@@ -73,9 +80,7 @@ export function createProfileStore(filePath = DEFAULT_PROFILE_PATH) {
 
     const allTags = Array.from(
       new Set(
-        data.projects.flatMap((project) =>
-          Array.isArray(project.stack) ? project.stack : []
-        )
+        data.projects.flatMap((project) => project.stack)
       )
     );
 
@@ -85,7 +90,7 @@ export function createProfileStore(filePath = DEFAULT_PROFILE_PATH) {
       }
 
       if (normalizedTag && normalizedTag !== 'all') {
-        const stackMatch = (project.stack || []).some(
+        const stackMatch = project.stack.some(
           (item) => item.toLowerCase() === normalizedTag
         );
         const categoryMatch =
@@ -101,7 +106,7 @@ export function createProfileStore(filePath = DEFAULT_PROFILE_PATH) {
           project.tagline,
           project.summary,
           project.category,
-          ...(project.stack || []),
+          ...project.stack,
         ]
           .join(' ')
           .toLowerCase();
