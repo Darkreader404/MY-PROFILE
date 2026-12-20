@@ -34,12 +34,18 @@ export function createProfileStore(filePath = DEFAULT_PROFILE_PATH) {
       highlights: Array.isArray(parsed.highlights) ? parsed.highlights : [],
       skills: Array.isArray(parsed.skills) ? parsed.skills : [],
       projects: Array.isArray(parsed.projects)
-        ? parsed.projects.map((project) => ({
-            ...project,
-            stack: Array.isArray(project.stack)
-              ? project.stack.filter((item) => typeof item === 'string').map((item) => item.trim()).filter(Boolean)
-              : [],
-          }))
+        ? parsed.projects
+            .filter((project) =>
+              project &&
+              typeof project.slug === 'string' && project.slug.trim() &&
+              typeof project.title === 'string' && project.title.trim()
+            )
+            .map((project) => ({
+              ...project,
+              stack: Array.isArray(project.stack)
+                ? project.stack.filter((item) => typeof item === 'string').map((item) => item.trim()).filter(Boolean)
+                : [],
+            }))
         : [],
       experience: Array.isArray(parsed.experience) ? parsed.experience : [],
       updatedAt: stat.mtime.toISOString(),
