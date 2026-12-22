@@ -53,3 +53,33 @@ it('keeps valid projects visible when the profile contains invalid project recor
   assert.equal((await store.getProjectBySlug('notes')).title, 'Notes');
   assert.equal(await store.getProjectBySlug('missing-title'), null);
 });
+
+it('keeps the skills list and category filter usable with malformed skill entries', async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'portfolio-skills-'));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  const file = path.join(dir, 'profile.json');
+  const goodSkill = { name: 'React', category: 'frontend', level: 'Primary', summary: 'Components' };
+  await fs.writeFile(file, JSON.stringify({
+    identity: { name: 'Example Developer' },
+    skills: [
+      null,
+      'draft',
+      { category: 'frontend' },
+      { name: ' ', category: 'frontend' },
+      { name: 'Unknown', category: 7 },
+      { name: 'Node', category: 'backend', level: {}, summary: null },
+      goodSkill,
+    ],
+  }));
+
+  const store = createProfileStore(file);
+  const expected = [
+    { name: 'Node', category: 'backend', level: '', summary: '' },
+    goodSkill,
+  ];
+  assert.deepEqual((await store.getSkills()).items, expected);
+  assert.deepEqual((await store.getSkills()).categories, ['backend', 'frontend']);
+  assert.deepEqual((await store.getSkills({ category: 'FRONTEND' })).items, [goodSkill]);
+  assert.deepEqual((await store.getBundle()).skills, expected);
+  assert.equal((await store.getProfileSummary()).counts.skills, 2);
+});
