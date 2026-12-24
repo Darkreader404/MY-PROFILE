@@ -83,3 +83,37 @@ it('keeps the skills list and category filter usable with malformed skill entrie
   assert.deepEqual((await store.getBundle()).skills, expected);
   assert.equal((await store.getProfileSummary()).counts.skills, 2);
 });
+
+it('keeps the experience timeline usable with malformed entries', async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'portfolio-experience-'));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  const file = path.join(dir, 'profile.json');
+  const valid = {
+    commit: 'a94f2c1', ref: 'HEAD -> main', role: 'Developer',
+    organization: 'Example', period: '2026', summary: 'Built apps.',
+    highlights: ['Improved reliability'], stack: ['React'],
+  };
+  await fs.writeFile(file, JSON.stringify({
+    identity: { name: 'Example Developer' },
+    experience: [
+      null,
+      'draft',
+      { role: 'Missing hash' },
+      { commit: 'missing-role' },
+      { commit: 'partial', role: 'Engineer', ref: null, organization: {},
+        period: 2026, summary: false, highlights: ['Useful', null, {}, ' '],
+        stack: 'JavaScript' },
+      valid,
+    ],
+  }));
+
+  const store = createProfileStore(file);
+  const expected = [
+    { commit: 'partial', role: 'Engineer', ref: '', organization: '',
+      period: '', summary: '', highlights: ['Useful'], stack: [] },
+    valid,
+  ];
+  assert.deepEqual((await store.getExperience()).items, expected);
+  assert.deepEqual((await store.getBundle()).experience, expected);
+  assert.equal((await store.getProfileSummary()).counts.experience, 2);
+});

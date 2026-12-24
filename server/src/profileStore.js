@@ -59,7 +59,27 @@ export function createProfileStore(filePath = DEFAULT_PROFILE_PATH) {
                 : [],
             }))
         : [],
-      experience: Array.isArray(parsed.experience) ? parsed.experience : [],
+      experience: Array.isArray(parsed.experience)
+        ? parsed.experience
+            .filter((entry) =>
+              entry &&
+              typeof entry.commit === 'string' && entry.commit.trim() &&
+              typeof entry.role === 'string' && entry.role.trim()
+            )
+            .map((entry) => ({
+              ...entry,
+              ref: typeof entry.ref === 'string' ? entry.ref : '',
+              organization: typeof entry.organization === 'string' ? entry.organization : '',
+              period: typeof entry.period === 'string' ? entry.period : '',
+              summary: typeof entry.summary === 'string' ? entry.summary : '',
+              highlights: Array.isArray(entry.highlights)
+                ? entry.highlights.filter((item) => typeof item === 'string' && item.trim())
+                : [],
+              stack: Array.isArray(entry.stack)
+                ? entry.stack.filter((item) => typeof item === 'string' && item.trim())
+                : [],
+            }))
+        : [],
       updatedAt: stat.mtime.toISOString(),
     };
     cachedMtimeMs = stat.mtimeMs;
