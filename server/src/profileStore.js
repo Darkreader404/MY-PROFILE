@@ -57,6 +57,17 @@ export function createProfileStore(filePath = DEFAULT_PROFILE_PATH) {
               stack: Array.isArray(project.stack)
                 ? project.stack.filter((item) => typeof item === 'string').map((item) => item.trim()).filter(Boolean)
                 : [],
+              architecture: Array.isArray(project.architecture)
+                ? project.architecture.filter((note) => typeof note === 'string' && note.trim())
+                : [],
+              metrics: Array.isArray(project.metrics)
+                ? project.metrics.filter((metric) =>
+                    metric &&
+                    typeof metric.label === 'string' && metric.label.trim() &&
+                    ((typeof metric.value === 'string' && metric.value.trim()) ||
+                      Number.isFinite(metric.value))
+                  )
+                : [],
             }))
         : [],
       experience: Array.isArray(parsed.experience)

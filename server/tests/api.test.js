@@ -91,6 +91,45 @@ describe('Portfolio API', () => {
     assert.equal(unknownRoute.status, 404);
   });
 
+  it('returns renderable project details when architecture notes or metrics are malformed', async (t) => {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'portfolio-details-'));
+    t.after(() => fs.rm(dir, { recursive: true, force: true }));
+    const file = path.join(dir, 'profile.json');
+    const valid = {
+      slug: 'valid', title: 'Valid project', architecture: ['Small services'],
+      metrics: [{ label: 'Errors', value: 0 }, { label: 'Latency', value: '20 ms' }],
+    };
+    await fs.writeFile(file, JSON.stringify({
+      identity: { name: 'Example Developer' },
+      projects: [
+        { slug: 'draft', title: 'Draft', architecture: 'Not a list', metrics: { label: 'Invalid' } },
+        { slug: 'partial', title: 'Partial', architecture: ['Useful note', null, {}, ' '],
+          metrics: [null, {}, { label: ' ', value: 'bad' }, { label: 'Broken', value: {} },
+            { label: 'Users', value: 0 }, { label: 'Time', value: 'Fast' }] },
+        valid,
+      ],
+    }));
+    const fixture = createApp({ store: createProfileStore(file), serveStatic: false }).listen(0, '127.0.0.1');
+    t.after(() => new Promise((resolve, reject) => fixture.close((err) => err ? reject(err) : resolve())));
+    await new Promise((resolve) => fixture.once('listening', resolve));
+    const url = `http://127.0.0.1:${fixture.address().port}/api`;
+    const expected = [
+      { architecture: [], metrics: [] },
+      { architecture: ['Useful note'], metrics: [{ label: 'Users', value: 0 }, { label: 'Time', value: 'Fast' }] },
+      { architecture: valid.architecture, metrics: valid.metrics },
+    ];
+    const details = ({ architecture, metrics }) => ({ architecture, metrics });
+    for (const [index, slug] of ['draft', 'partial', 'valid'].entries()) {
+      const res = await fetch(`${url}/projects/${slug}`);
+      assert.equal(res.status, 200);
+      assert.deepEqual(details(await res.json()), expected[index]);
+    }
+    const bundle = await fetch(`${url}/bundle`).then((res) => res.json());
+    assert.deepEqual(bundle.projects.map(details), expected);
+    const list = await fetch(`${url}/projects`).then((res) => res.json());
+    assert.deepEqual(list.items.map(details), expected);
+  });
+
   it('filters skills by category and lists experience entries', async () => {
     const skillsRes = await fetch(`${baseUrl}/api/skills?category=backend`);
     assert.equal(skillsRes.status, 200);
