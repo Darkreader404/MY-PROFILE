@@ -130,6 +130,33 @@ describe('Portfolio API', () => {
     assert.deepEqual(list.items.map(details), expected);
   });
 
+  it('keeps valid overview highlights visible when other cards are malformed', async (t) => {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'portfolio-highlights-'));
+    t.after(() => fs.rm(dir, { recursive: true, force: true }));
+    const file = path.join(dir, 'profile.json');
+    const valid = { id: 'projects', label: 'Projects', value: '4', detail: 'Completed' };
+    const zero = { id: 'errors', label: 'Errors', value: 0, detail: '' };
+    await fs.writeFile(file, JSON.stringify({
+      identity: { name: 'Example Developer' },
+      highlights: [
+        null, 'draft', {}, { id: 'blank', label: ' ', value: '1' },
+        { id: 'bad', label: 'Invalid', value: {} },
+        { id: 'missing', label: 'Missing value' },
+        { id: 'errors', label: 'Errors', value: 0, detail: {} },
+        valid,
+      ],
+    }));
+    const fixture = createApp({ store: createProfileStore(file), serveStatic: false }).listen(0, '127.0.0.1');
+    t.after(() => new Promise((resolve, reject) => fixture.close((err) => err ? reject(err) : resolve())));
+    await new Promise((resolve) => fixture.once('listening', resolve));
+    const url = `http://127.0.0.1:${fixture.address().port}/api`;
+    for (const endpoint of ['bundle', 'profile']) {
+      const res = await fetch(`${url}/${endpoint}`);
+      assert.equal(res.status, 200);
+      assert.deepEqual((await res.json()).highlights, [zero, valid]);
+    }
+  });
+
   it('filters skills by category and lists experience entries', async () => {
     const skillsRes = await fetch(`${baseUrl}/api/skills?category=backend`);
     assert.equal(skillsRes.status, 200);

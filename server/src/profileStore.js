@@ -31,7 +31,20 @@ export function createProfileStore(filePath = DEFAULT_PROFILE_PATH) {
 
     cachedData = {
       identity: parsed.identity,
-      highlights: Array.isArray(parsed.highlights) ? parsed.highlights : [],
+      highlights: Array.isArray(parsed.highlights)
+        ? parsed.highlights
+            .filter((item) =>
+              item &&
+              typeof item.id === 'string' && item.id.trim() &&
+              typeof item.label === 'string' && item.label.trim() &&
+              ((typeof item.value === 'string' && item.value.trim()) ||
+                Number.isFinite(item.value))
+            )
+            .map((item) => ({
+              ...item,
+              detail: typeof item.detail === 'string' ? item.detail : '',
+            }))
+        : [],
       skills: Array.isArray(parsed.skills)
         ? parsed.skills
             .filter((skill) =>
