@@ -1,9 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
 
-async function fetchBundleAndHealth(signal) {
-  const [bundleRes, healthRes] = await Promise.all([
+export async function fetchBundleAndHealth(signal) {
+  const [bundleRes, healthJson] = await Promise.all([
     fetch('/api/bundle', { signal }),
-    fetch('/api/health', { signal }),
+    fetch('/api/health', { signal })
+      .then((res) => res.ok ? res.json() : null)
+      .catch((error) => {
+        // Telemetry is optional; cancellation of the load is not.
+        if (signal?.aborted) throw error;
+        return null;
+      }),
   ]);
 
   if (!bundleRes.ok) {
@@ -11,7 +17,6 @@ async function fetchBundleAndHealth(signal) {
   }
 
   const bundleJson = await bundleRes.json();
-  const healthJson = healthRes.ok ? await healthRes.json() : null;
   return { bundleJson, healthJson };
 }
 
