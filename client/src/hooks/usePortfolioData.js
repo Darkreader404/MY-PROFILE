@@ -1,9 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 
+const HEALTH_TIMEOUT_MS = 3000;
+
 export async function fetchBundleAndHealth(signal) {
+  // Optional telemetry must not keep the entire profile loading indefinitely.
+  const healthDeadline = AbortSignal.timeout(HEALTH_TIMEOUT_MS);
+  const healthSignal = signal ? AbortSignal.any([signal, healthDeadline]) : healthDeadline;
   const [bundleRes, healthJson] = await Promise.all([
     fetch('/api/bundle', { signal }),
-    fetch('/api/health', { signal })
+    fetch('/api/health', { signal: healthSignal })
       .then((res) => res.ok ? res.json() : null)
       .catch((error) => {
         // Telemetry is optional; cancellation of the load is not.

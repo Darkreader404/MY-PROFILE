@@ -1,5 +1,7 @@
 import { it } from 'node:test';
 import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { once } from 'node:events';
 import { fetchBundleAndHealth } from '../src/hooks/usePortfolioData.js';
 
 const bundle = { identity: { name: 'Example Developer' }, projects: [] };
@@ -45,3 +47,36 @@ it('does not swallow cancellation of the profile request', async (t) => {
   controller.abort();
   await assert.rejects(fetchBundleAndHealth(controller.signal), { name: 'AbortError' });
 });
+
+// Use a real, abortable HTTP response: a telemetry server can stall either
+// before sending headers or while streaming its JSON body.
+for (const sendHeaders of [false, true]) {
+  it(`loads the bundle when health stalls ${sendHeaders ? 'during the body' : 'before headers'}`, async (t) => {
+    const server = createServer((_req, res) => {
+      if (sendHeaders) {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.write('{');
+      }
+    });
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    t.after(() => {
+      server.closeAllConnections();
+      server.close();
+    });
+
+    const nativeFetch = globalThis.fetch;
+    t.mock.method(globalThis, 'fetch', (url, options) =>
+      url === '/api/bundle'
+        ? Promise.resolve(Response.json(bundle))
+        : nativeFetch(`http://127.0.0.1:${server.address().port}/health`, options));
+
+    // The caller's later deadline keeps the regression bounded even before
+    // the fix; it must not be reached while waiting for optional telemetry.
+    const signal = AbortSignal.timeout(4500);
+    assert.deepEqual(await fetchBundleAndHealth(signal), {
+      bundleJson: bundle, healthJson: null,
+    });
+    assert.equal(signal.aborted, false);
+  });
+}
